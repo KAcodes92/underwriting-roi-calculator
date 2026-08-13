@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Underwriting AI ROI Calculator | Northbridge (Portfolio Demo)</title>
+<meta name="description" content="Interactive ROI calculator modeling cycle-time reduction and loss-ratio improvement from governed AI-assisted underwriting — for P&C and Life carriers. Portfolio demonstration by Kartikeya Awasthi.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Underwriting AI ROI Calculator — Northbridge (Portfolio Demo)">
+<meta property="og:description" content="Model the cycle-time and loss-ratio impact of AI-assisted underwriting. Fictitious brand, built for educational and portfolio purposes.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%232E5FA3%27/%3E%3Cpath d=%27M4 17c2-5 4-8 8-8s6 3 8 8%27 stroke=%27%23fff%27 stroke-width=%272%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="app-header">
+  <div class="app-header-inner">
+    <div class="header-left">
+      <div class="brand" aria-label="Northbridge — Governed AI Delivery">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" class="brand-mark">
+          <rect width="30" height="30" rx="8" fill="url(#nb-grad)"/>
+          <path d="M6 19c2.6-6.2 5.4-9.6 9-9.6s6.4 3.4 9 9.6" stroke="#fff" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+          <circle cx="6" cy="20" r="1.6" fill="#fff"/>
+          <circle cx="24" cy="20" r="1.6" fill="#fff"/>
+          <defs><linearGradient id="nb-grad" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#1B3A6B"/><stop offset="1" stop-color="#3B7DD8"/></linearGradient></defs>
+        </svg>
+        <span class="brand-word display">NORTHBRIDGE</span>
+      </div>
+      <span class="header-divider" aria-hidden="true"></span>
+      <span class="header-tag">UNDERWRITING ROI CALCULATOR</span>
+    </div>
+    <span class="demo-pill">PORTFOLIO DEMO</span>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">UNDERWRITING AI · P&amp;C &amp; LIFE</p>
+    <h1 class="display">What would governed underwriting automation save your book?</h1>
+    <p class="lede">Model the cycle-time and loss-ratio impact of AI-assisted underwriting — for commercial P&amp;C, personal lines, life, or group benefits. Every assumption is visible and yours to adjust.</p>
+    <div class="trust-strip">
+      <span class="trust-item"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5.5a2.5 2.5 0 015 0V7" stroke="currentColor" stroke-width="1.3"/></svg>Calculations run in your browser</span>
+      <span class="trust-item"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L3 4v5c0 3 2.1 5.5 5 6.5 2.9-1 5-3.5 5-6.5V4L8 1.5z" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8L7 9.5L10.5 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Every assumption is editable</span>
+      <span class="trust-item"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M8 5v3.3l2.3 1.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Two-minute estimate, no commitment</span>
+    </div>
+  </div>
+</section>
+
+<main class="app">
+
+  <!-- ============ PROGRESS STEPS ============ -->
+  <div class="steps" id="progressSteps" role="list">
+    <span class="step" data-step="1" role="listitem"><span class="step-dot">1</span>Configure</span>
+    <span class="step-line" aria-hidden="true"></span>
+    <span class="step" data-step="2" role="listitem"><span class="step-dot">2</span>Verify</span>
+    <span class="step-line" aria-hidden="true"></span>
+    <span class="step" data-step="3" role="listitem"><span class="step-dot">3</span>Results</span>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <!-- ============ LEFT PANEL — CONFIGURE ============ -->
+    <div class="panel panel-left">
+
+      <div class="card">
+        <p class="card-eyebrow">01 — LINE OF BUSINESS</p>
+        <div class="engagement-grid" id="lobGrid" role="radiogroup" aria-label="Line of business">
+          <!-- populated by script.js -->
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-eyebrow">02 — CURRENT UNDERWRITING APPROACH</p>
+        <div class="segmented" id="approachSegmented" role="radiogroup" aria-label="Current underwriting approach">
+          <div class="segment-indicator" id="approachIndicator"></div>
+          <!-- populated by script.js -->
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-eyebrow">03 — YOUR BOOK</p>
+        <div class="input-grid">
+          <label class="field">
+            <span class="field-label">Annual Gross Written Premium (GWP)</span>
+            <div class="select-wrap">
+              <select id="gwpSelect"></select>
+            </div>
+          </label>
+          <label class="field">
+            <span class="field-label">Number of underwriting FTEs</span>
+            <div class="select-wrap">
+              <select id="fteSelect"></select>
+            </div>
+          </label>
+          <label class="field">
+            <span class="field-label">Current average underwriting cycle time</span>
+            <div class="select-wrap">
+              <select id="cycleSelect"></select>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ RIGHT PANEL — GATE / RESULTS ============ -->
+    <div class="panel panel-right">
+
+      <!-- Locked state -->
+      <div class="card card-gate" id="lockedPrompt">
+        <div class="gate-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4z" stroke="#2E5FA3" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#2E5FA3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h2 class="gate-title display">Your results are ready</h2>
+        <p class="gate-copy">Add your details to unlock your personalized underwriting ROI estimate. It goes straight to Kartikeya's inbox — nothing else.</p>
+        <button class="btn btn-primary btn-full" id="seeResultsBtn">See my results <span class="arrow">→</span></button>
+      </div>
+
+      <!-- Lead form state -->
+      <div class="card card-gate card-gate--form" id="leadFormWrap" hidden>
+        <h2 class="gate-title display" style="margin-bottom:4px;">One quick step</h2>
+        <p class="gate-copy" style="margin-bottom:22px;">Emailed directly to <strong>Kartikeya Awasthi</strong> — no CRM, no mailing list, no follow-up you didn't ask for.</p>
+        <form class="lead-form" id="leadForm" novalidate>
+          <div class="two-col">
+            <label class="field">
+              <span class="field-label">First name *</span>
+              <input type="text" id="lf-firstname" required>
+              <span class="error-msg" id="lf-err-firstname">Required</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Last name *</span>
+              <input type="text" id="lf-lastname" required>
+              <span class="error-msg" id="lf-err-lastname">Required</span>
+            </label>
+          </div>
+          <label class="field">
+            <span class="field-label">Work email *</span>
+            <input type="text" id="lf-email" required placeholder="you@carrier.com">
+            <span class="error-msg" id="lf-err-email">Enter a valid email</span>
+          </label>
+          <label class="field">
+            <span class="field-label">Carrier / Company</span>
+            <input type="text" id="lf-company">
+          </label>
+          <button type="submit" class="btn btn-primary btn-full" id="leadSubmitBtn">Show my results <span class="arrow">→</span></button>
+        </form>
+        <button class="btn-link" id="alreadySubmittedBtn">Skip — show results without submitting</button>
+      </div>
+
+      <!-- Results state -->
+      <div class="card results-card" id="resultsArea" hidden>
+        <div class="results-head">
+          <p class="card-eyebrow" style="margin:0;">YOUR ESTIMATED IMPACT</p>
+          <span class="confidence-tag" title="Built from editable starting assumptions, not sourced actuarial data — see methodology below.">DIRECTIONAL ESTIMATE</span>
+        </div>
+
+        <div class="result-cards">
+          <div class="result-card">
+            <span class="result-label">LOSS RATIO IMPROVEMENT</span>
+            <span class="result-value" id="lossRatioValue">—</span>
+            <span class="result-sub" id="lossRatioSub">—</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">UNDERWRITING CAPACITY VALUE</span>
+            <span class="result-value" id="capacityValue">—</span>
+            <span class="result-sub" id="capacitySub">—</span>
+          </div>
+        </div>
+
+        <p class="context-line" id="contextLine">—</p>
+
+        <div class="compare-chart">
+          <div class="compare-row">
+            <span class="compare-label">Current cycle time <span class="compare-tag compare-tag--risk">SLOWER</span></span>
+            <div class="compare-track">
+              <div class="compare-fill compare-fill--risk" id="barCurrentCycle"><span class="compare-value-inline" id="barCurrentCycleValue"></span></div>
+            </div>
+          </div>
+          <div class="compare-row">
+            <span class="compare-label">Northbridge governed underwriting <span class="compare-tag compare-tag--safe">AI-SPEED</span></span>
+            <div class="compare-track">
+              <div class="compare-fill compare-fill--governed" id="barNewCycle"><span class="compare-value-inline" id="barNewCycleValue"></span></div>
+            </div>
+          </div>
+          <p class="compare-delta" id="compareDelta">—</p>
+        </div>
+
+        <div class="export-row">
+          <button class="btn-ghost" id="emailEstimateBtn">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 4h12v8H2V4z" stroke="currentColor" stroke-width="1.3"/><path d="M2 4l6 5 6-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Email me this estimate
+          </button>
+          <button class="btn-ghost" id="printEstimateBtn">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6V2h8v4M4 11h8v3H4v-3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M2 6h12v4h-2v-2H4v2H2V6z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            Save as PDF
+          </button>
+        </div>
+
+        <p class="disclaimer">This is a directional estimate based on what you enter — not an actuarial opinion or official quote.</p>
+
+        <button class="assumptions-toggle" id="assumptionsToggle" aria-expanded="false">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 1v2.2M8 12.8V15M15 8h-2.2M3.2 8H1M12.7 3.3l-1.5 1.5M4.8 11.2l-1.5 1.5M12.7 12.7l-1.5-1.5M4.8 4.8L3.3 3.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.3"/></svg>
+          How we got these numbers
+          <span class="chevron">▾</span>
+        </button>
+
+        <div class="assumptions-panel" id="assumptionsPanel" hidden>
+          <p class="assumptions-note">Starting estimates, tailored by line of business and your current approach. Change any number and your results update instantly.</p>
+
+          <div class="assumption-row">
+            <span class="assumption-label">Loss ratio improvement usually achieved (low–high, points)</span>
+            <span class="assumption-inputs">
+              <input type="number" id="assumeLossLow" step="0.1" min="0"> pts <span class="dash">–</span>
+              <input type="number" id="assumeLossHigh" step="0.1" min="0"> pts
+            </span>
+          </div>
+          <div class="assumption-row">
+            <span class="assumption-label">Underwriting capacity gain (low–high, %)</span>
+            <span class="assumption-inputs">
+              <input type="number" id="assumeCapLow" step="1" min="0"> % <span class="dash">–</span>
+              <input type="number" id="assumeCapHigh" step="1" min="0"> %
+            </span>
+          </div>
+          <div class="assumption-row">
+            <span class="assumption-label">Cycle-time reduction achieved (low–high, %)</span>
+            <span class="assumption-inputs">
+              <input type="number" id="assumeCycleLow" step="1" min="0"> % <span class="dash">–</span>
+              <input type="number" id="assumeCycleHigh" step="1" min="0"> %
+            </span>
+          </div>
+          <div class="assumption-row">
+            <span class="assumption-label">What one underwriter costs your company per year</span>
+            <span class="assumption-inputs">
+              $ <input type="number" id="assumeUwCost" step="1000" min="0">
+            </span>
+          </div>
+
+          <p class="assumptions-note assumptions-note--ref">Reference numbers (shown so nothing's hidden):</p>
+          <div class="ref-table">
+            <div class="ref-row"><span>Your annual GWP (bracket midpoint used in the math)</span><span id="refGwp">—</span></div>
+            <div class="ref-row"><span>Your underwriting FTE count (bracket midpoint used in the math)</span><span id="refFte">—</span></div>
+            <div class="ref-row"><span>Your current cycle time (bracket midpoint used in the math)</span><span id="refCycle">—</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg width="22" height="22" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.5" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+        <path d="M6 19c2.6-6.2 5.4-9.6 9-9.6s6.4 3.4 9 9.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="footer-wordmark display">NORTHBRIDGE</span>
+      <span class="footer-demo-tag">FICTITIOUS BRAND · PORTFOLIO DEMO</span>
+    </div>
+    <div class="footer-credit">© <span id="year"></span> · Designed &amp; developed by <strong>Kartikeya Awasthi</strong> · <a href="mailto:awasthikartikeya92@gmail.com">Contact</a></div>
+  </div>
+  <p class="footer-disclaimer">Northbridge is a fictitious company. This tool is a portfolio and educational demonstration only — it does not represent a real product, service, organization, or commercial offer. All figures are illustrative estimates based on user-entered inputs and editable placeholder assumptions, not actuarial or underwriting benchmark data, and must not be relied on for business, financial, actuarial, or purchasing decisions. Not affiliated with or endorsed by any real company.</p>
+</footer>
+
+<!-- Print-only summary, built live from the on-screen results -->
+<div id="printSummary" class="print-only"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
